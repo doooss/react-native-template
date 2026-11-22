@@ -1,0 +1,37 @@
+# dependencies
+node_modules
+
+# Expo / build output
+.expo/
+dist/
+dist-spec/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# native projects — `expo prebuild` 산출물 (Continuous Native Generation). 커밋하지 않는다
+/ios/
+/android/
+
+# signing / credentials
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# testing
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# env files (commit only *.example)
+.env*
+!.env.example
+
+# misc
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*

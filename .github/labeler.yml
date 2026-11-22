@@ -1,0 +1,56 @@
+# actions/labeler — 변경 경로 기반 PR 라벨 (pr-automation.yml).
+# type 라벨(type: feat 등)은 PR 제목에서 별도 부착.
+
+'app':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/app/**
+          - app.config.ts
+
+'ui':
+  - changed-files:
+      - any-glob-to-any-file: src/components/ui/**
+
+'screenshots':
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/specs/screens/assets/**
+          - docs/specs/components/assets/**
+
+'spec':
+  - changed-files:
+      - any-glob-to-any-file: docs/specs/**
+
+'adr':
+  - changed-files:
+      - any-glob-to-any-file: docs/adr/**
+
+'agent-work':
+  - changed-files:
+      - any-glob-to-any-file: agent-work/**
+
+'config':
+  - changed-files:
+      - any-glob-to-any-file:
+          - eslint.config.mjs
+          - tsconfig.json
+          - pnpm-workspace.yaml
+
+'ci':
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - eas.json
+
+'docs':
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/README.md'
+          - docs/*.md
+          - .claude/**
+
+'dependencies':
+  - changed-files:
+      - any-glob-to-any-file:
+          - pnpm-lock.yaml
+          - '**/package.json'
