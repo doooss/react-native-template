@@ -4,7 +4,6 @@ node_modules
 # Expo / build output
 .expo/
 dist/
-dist-spec/
 web-build/
 expo-env.d.ts
 *.tsbuildinfo
@@ -23,9 +22,6 @@ expo-env.d.ts
 
 # testing
 coverage/
-test-results/
-playwright-report/
-blob-report/
 
 # env files (commit only *.example)
 .env*

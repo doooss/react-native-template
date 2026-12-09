@@ -13,7 +13,7 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'light',
   ios: { bundleIdentifier: 'com.example.template', supportsTablet: true },
   android: { package: 'com.example.template' },
-  // 웹 = 사양 스크린샷용 정적 export (pnpm spec:shots)
+  // 웹 = 정적 export (`pnpm build` — CI 가 번들이 만들어지는지 검증)
   web: { output: 'static' },
   plugins: ['expo-router', 'expo-status-bar'],
   // typedRoutes 는 `expo start` 때만 타입을 만든다 — CI 의 check-types 와 결과가 달라져 끈다

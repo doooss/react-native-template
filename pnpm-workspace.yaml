@@ -1,6 +1,6 @@
 # 단독 레포 — 워크스페이스 패키지 없음. pnpm 설정(allowBuilds · packageExtensions)만 둔다.
 
-# pnpm 11: dependency build scripts are blocked by default.
+# pnpm 12 (as in 11): dependency build scripts are blocked by default.
 # Allow only deps whose install script is required (native / prebuilt binaries).
 allowBuilds:
   'unrs-resolver': true

@@ -15,20 +15,14 @@
     "test": "jest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "clean": "rm -rf .expo dist dist-spec web-build coverage test-results playwright-report",
-    "spec:shots": "playwright test",
-    "spec:shots:changed": "SPEC_CHANGED=1 playwright test",
-    "task:new": "node scripts/agent-work.mjs new",
-    "task:status": "node scripts/agent-work.mjs status",
-    "adr:new": "node scripts/agent-work.mjs adr",
-    "ship:check": "node scripts/agent-work.mjs check"
+    "clean": "rm -rf .expo dist web-build coverage"
   },
   "dependencies": {
-    "@expo/metro-runtime": "~58.0.17",
-    "expo": "~58.0.26",
+    "@expo/metro-runtime": "~58.0.18",
+    "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.17",
-    "expo-router": "~58.0.32",
+    "expo-router": "~58.0.34",
     "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -38,19 +32,18 @@
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
-    "@testing-library/react-native": "^14.1.0",
+    "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
-    "@types/node": "^22.20.5",
-    "@types/react": "^19.3.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "jest": "^30.5.2",
-    "jest-expo": "^58.0.15",
-    "prettier": "^3.10.1",
+    "jest-expo": "~58.0.16",
+    "prettier": "^3.10.2",
     "typescript": "6.0.3"
   },
   "jest": {
@@ -66,7 +59,7 @@
     "trailingComma": "all",
     "printWidth": 80
   },
-  "packageManager": "pnpm@11.5.2",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": "^22.13.0 || ^24.3.0 || >=26"
   }
