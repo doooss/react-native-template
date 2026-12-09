@@ -6,7 +6,7 @@ name: Deploy (reusable)
 #   prod    (stable/hotfix) → eas build --profile production (스토어 빌드, vars.EAS_AUTO_SUBMIT == 'true' 면 --auto-submit)
 # 앱 버전 = package.json#version (release.mjs 가 기록, app.config.ts 가 읽음). canary 는 태그의 X.Y.Z 로 덮어 빌드.
 # 빌드 번호 = EAS 원격 자동 증가 (preview · production 둘 다).
-# 필요: secrets.EXPO_TOKEN (expo.dev → Access tokens) + `eas init` 으로 프로젝트 연결 (manual-task).
+# 필요: secrets.EXPO_TOKEN (expo.dev → Access tokens) + `eas init` 으로 프로젝트 연결 (사람이 할 일 — docs/ci-cd.md § EAS 빌드).
 # --no-wait — 빌드는 EAS 에서 계속된다. 결과는 expo.dev 대시보드.
 
 on:
@@ -52,13 +52,13 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag }}
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -75,7 +75,7 @@ jobs:
           version="${TAG#v}"
           node .github/scripts/release.mjs set-version "${version%%-*}"
 
-      - uses: expo/expo-github-action@v9
+      - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}

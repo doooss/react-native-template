@@ -11,17 +11,13 @@ export default [
       '**/node_modules/**',
       '.expo/**',
       'dist/**',
-      'dist-spec/**',
       'web-build/**',
       'ios/**',
       'android/**',
       'coverage/**',
-      'test-results/**',
-      'playwright-report/**',
       'expo-env.d.ts',
-      // 공용 CLI 도구 (BE · FE 템플릿과 같은 파일) — node:test 로 검사, 앱 lint 대상 아님
+      // 공용 CI 스크립트 (전 템플릿과 같은 파일) — node:test 로 검사, 앱 lint 대상 아님
       '.github/**',
-      'scripts/**',
     ],
   },
   ...expoConfig,

@@ -1,15 +1,8 @@
 node_modules
 .expo
 dist
-dist-spec
 ios
 android
 coverage
-test-results
-playwright-report
 expo-env.d.ts
 pnpm-lock.yaml
-
-# {{placeholder}} 템플릿 — prettier 가 { { id } } 로 깨뜨림
-agent-work/_templates/
-docs/adr/_template.md

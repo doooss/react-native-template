@@ -4,15 +4,14 @@
 
 ## 쓴다
 
-| 층            | 대상                                                           | 위치                                         |
-| ------------- | -------------------------------------------------------------- | -------------------------------------------- |
-| unit          | `lib/` 순수 함수 · 데이터 변환 · zod 스키마                    | `<file>.test.ts`                             |
-| component     | 분기가 있는 상태 렌더 (empty / error …) · 상호작용의 결과      | Testing Library, 옆에 `<component>.test.tsx` |
-| 사양 스크린샷 | screen · component 가 실제로 어떻게 보이나 (기록용, 웹 export) | Playwright `pnpm spec:shots`                 |
+| 층        | 대상                                                      | 위치                                         |
+| --------- | --------------------------------------------------------- | -------------------------------------------- |
+| unit      | `lib/` 순수 함수 · 데이터 변환 · zod 스키마               | `<file>.test.ts`                             |
+| component | 분기가 있는 상태 렌더 (empty / error …) · 상호작용의 결과 | Testing Library, 옆에 `<component>.test.tsx` |
 
 ## 쓰지 않는다
 
-- 정적 마크업이 렌더되는지만 보는 테스트 (heading 존재 등) — 스크린샷이 대신한다.
+- 정적 마크업이 렌더되는지만 보는 테스트 (heading 존재 등) — 실행 확인 · PR 스크린샷이 대신한다.
 - React Native · 라이브러리 동작 재확인 (`disabled` Pressable 이 눌리지 않음 등 — 직접 만든 분기만).
 - 스타일 값 단언 · 컴포넌트 트리 snapshot.
 - 실제 API 호출 — fetch 경계에서 mock.
@@ -21,4 +20,5 @@
 
 - 사용자 관점 쿼리 (`getByRole`, `getByLabelText`). Testing Library v14 — `render` · `fireEvent` 는 `await`.
 - 버그 수정 · 리뷰에서 수용한 finding → 재현할 수 있으면 실패하는 테스트 먼저.
-- 시간 · 랜덤 고정. `e2e/` 는 Playwright 전용 (Jest 대상 아님).
+- 시간 · 랜덤 고정.
+- 실행한 명령 · 결과를 PR `Ship gate` 에 적는다. 확인하지 못한 범위는 남은 항목으로 명시.
